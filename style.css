@@ -1,0 +1,213 @@
+body{
+  margin: 0;
+  padding: 0;
+  font-family: Arial, Helvetica, sans-serif;
+
+  background-image: url("background1.jpg");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+}
+
+.task-manager{
+  width: 400px;
+
+  background-color: rgb(236, 237, 229);
+
+  padding: 25px;
+
+  border-radius: 15px;
+
+  box-shadow: 0 0 10px rgba(0,0,0,0.2);
+}
+
+h1{
+  text-align: center;
+
+  color: #2563eb;
+}
+
+.task-input{
+  display: flex;
+
+  gap: 10px;
+
+  margin-bottom: 20px;
+}
+
+input{
+  flex: 1;
+
+  padding: 10px;
+
+  border: 2px solid #2563eb;
+
+  border-radius: 8px;
+}
+
+#addBtn{
+  background-color: #2563eb;
+
+  color: rgb(241, 242, 229);
+
+  border: none;
+
+  padding: 10px 15px;
+
+  border-radius: 8px;
+
+  cursor: pointer;
+}
+
+li{
+  list-style: none;
+
+  background-color: #a9ae9c;
+
+  padding: 10px;
+
+  margin-bottom: 10px;
+
+  border-radius: 8px;
+
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+
+  position: relative;
+  overflow: hidden;
+}
+
+.buttons{
+  display: flex;
+
+  gap: 5px;
+}
+
+.doneBtn{
+  background-color: rgb(44, 161, 44);
+
+  color: white;
+
+  border: none;
+
+  padding: 5px 10px;
+
+  border-radius: 5px;
+
+  cursor: pointer;
+}
+
+.deleteBtn{
+  background-color: rgb(31, 75, 196);
+
+  color: white;
+
+  border: none;
+
+  padding: 5px 10px;
+
+  border-radius: 5px;
+
+  cursor: pointer;
+}
+
+.completed{
+  text-decoration: line-through;
+
+  color: gray;
+}
+
+.startTimer{
+  background-color: green;
+  color: white;
+  border: none;
+  padding: 5px 10px;
+  border-radius: 5px;
+  cursor: pointer;
+}
+
+.pinBtn{
+  background-color: blue;
+  color: white;
+  border: none;
+  padding: 5px 10px;
+  border-radius: 5px;
+  cursor: pointer;
+}
+
+body.dark {
+  filter: invert(1) hue-rotate(180deg);
+}
+
+.pinned {
+  border-left: 5px solid gold;
+}
+
+.timer {
+  font-size: 12px;
+  margin-left: 10px;
+}
+
+.result-box {
+  position: fixed;
+  top: 20px;
+  right: 20px;
+  background: white;
+  padding: 10px;
+  border-radius: 10px;
+  display: none;
+  box-shadow: 0 0 10px rgba(0,0,0,0.2);
+  z-index: 1000;
+}
+
+.completed {
+  animation: doneAnim 0.4s ease;
+}
+
+@keyframes doneAnim {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.05); }
+  100% { transform: scale(1); }
+}
+
+.pinContainer{
+  position: relative;
+}
+
+.timeOptions{
+  display: none;
+  position: absolute;
+  top: 35px;
+  left: 0;
+  border-radius: 5px;
+  padding: 5px;
+}
+
+.timeOptions.show{
+  display: block;
+}
+
+/* ===== TIME RUNNING EFFECT ===== */
+
+.progress{
+  position: absolute;
+  top: 0;
+  left: 0;
+  height: 100%;
+  width: 0%;
+  background-color: rgba(255, 255, 0, 0.3);
+  z-index: 0;
+  transition: width 1s linear;
+}
+
+li span,
+li .buttons{
+  position: relative;
+  z-index: 1;
+}
